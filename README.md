@@ -1,6 +1,6 @@
 # Interactive Task & Expense Tracker
 
-**Live Demo:** https://[your-tracker-demo].netlify.app  
+**Live Demo:** https://classy-dolphin-c40962.netlify.app  
 **Tech Stack:** HTML5, CSS3 (Grid/Flexbox), Vanilla JavaScript (ES6+), Web Storage API (`localStorage`)
 
 A lightweight, zero-dependency productivity and expense tracking web application built with semantic HTML, responsive CSS, and modular vanilla JavaScript.
