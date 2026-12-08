@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Task &amp; Expense Tracker</h1>
+      <p class="subtitle">Local-first productivity and budget log with zero external libraries.</p>
+    </header>
+
+    <section class="summary-grid" aria-label="Summary metrics">
+      <article class="card">
+        <span class="label">Open Tasks</span>
+        <strong id="openTaskCount" class="value">0</strong>
+      </article>
+      <article class="card">
+        <span class="label">Completed Tasks</span>
+        <strong id="doneTaskCount" class="value">0</strong>
+      </article>
+      <article class="card">
+        <span class="label">Total Expenses</span>
+        <strong id="totalExpense" class="value">$0.00</strong>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="taskHeading">
+      <div class="panel-header">
+        <h2 id="taskHeading">Tasks</h2>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="active">Active</button>
+          <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <form id="taskForm" class="inline-form">
+        <label for="taskInput" class="sr-only">New task</label>
+        <input
+          id="taskInput"
+          type="text"
+          placeholder="Add a task (e.g., Review pull request)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn primary">Add Task</button>
+      </form>
+
+      <ul id="taskList" class="item-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="expenseHeading">
+      <div class="panel-header">
+        <h2 id="expenseHeading">Expenses</h2>
+        <button type="button" id="clearExpensesBtn" class="btn ghost">Clear All</button>
+      </div>
+
+      <form id="expenseForm" class="expense-form">
+        <label for="expenseTitle" class="sr-only">Expense description</label>
+        <input
+          id="expenseTitle"
+          type="text"
+          placeholder="Expense note (e.g., Domain renewal)"
+          autocomplete="off"
+          required
+        />
+
+        <label for="expenseAmount" class="sr-only">Amount in USD</label>
+        <input
+          id="expenseAmount"
+          type="number"
+          step="0.01"
+          min="0.01"
+          placeholder="Amount ($)"
+          required
+        />
+
+        <label for="expenseCategory" class="sr-only">Category</label>
+        <select id="expenseCategory">
+          <option value="Tools">Tools</option>
+          <option value="Learning">Learning</option>
+          <option value="Workspace">Workspace</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" class="btn primary">Add Expense</button>
+      </form>
+
+      <ul id="expenseList" class="item-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
